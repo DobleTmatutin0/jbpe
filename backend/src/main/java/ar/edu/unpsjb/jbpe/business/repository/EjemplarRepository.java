@@ -76,7 +76,6 @@ public interface EjemplarRepository extends JpaRepository<Ejemplar, Integer> {
                 sdr.descripcion
             ),
             e.procedencia,
-            null,
             e.observaciones,
             new ar.edu.unpsjb.jbpe.model.dto.SectorDTO(
                 s.id,
@@ -103,6 +102,6 @@ public interface EjemplarRepository extends JpaRepository<Ejemplar, Integer> {
             LEFT JOIN s.sectorPadre AS sp
         WHERE e.adquisicionId = :anAdquisicionId
         """)
-    EjemplarDTO findDTOById(@Param("anAdquisicionId") String anAdquisicionId);
+    EjemplarDTO findDTOByAdqisicionId(@Param("anAdquisicionId") String anAdquisicionId);
 
 }

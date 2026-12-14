@@ -8,6 +8,7 @@ import ar.edu.unpsjb.jbpe.model.dto.GermoplasmaColectadoDTO;
 import ar.edu.unpsjb.jbpe.model.dto.PersonaDTO;
 import ar.edu.unpsjb.jbpe.model.dto.SectorDTO;
 import ar.edu.unpsjb.jbpe.model.dto.SitioDeRecoleccionDTO;
+import ar.edu.unpsjb.jbpe.model.dto.evento.EventoDTO;
 import ar.edu.unpsjb.jbpe.model.dto.taxon.NombreEspecieDTO;
 import ar.edu.unpsjb.jbpe.model.enumeration.EstadoEjemplar;
 import ar.edu.unpsjb.jbpe.model.enumeration.Procedencia;
@@ -51,7 +52,9 @@ public class EjemplarDTO {
 	private Procedencia procedencia;
 
 	//@NotNull(message = "")
-	private List<@Valid GermoplasmaColectadoDTO> germplasmasColectados = new ArrayList<>();
+	private List<@Valid GermoplasmaColectadoDTO> germoplasmasColectados = new ArrayList<>();
+
+	private List<@Valid EventoDTO> eventos = new ArrayList<>();
 
 	private String observaciones;
 
@@ -65,4 +68,44 @@ public class EjemplarDTO {
 	private String nombreActual;
 
 	private String nombreVulgar;
+
+
+	// ##############################
+	// Class Methods
+	// ##############################
+
+	public EjemplarDTO(
+    Integer id,
+    String adquisicionId,
+    NombreEspecieDTO taxonActual,
+    EstadoEjemplar estadoActual,
+    PersonaDTO recolectadoPor,
+    LocalDate fechaDeRecoleccion,
+    SitioDeRecoleccionDTO sitioDeRecoleccion,
+    Procedencia procedencia,
+    String observaciones,
+    SectorDTO sectorActual,
+    Integer accesionId,
+    String nombreOriginal,
+    String nombreActual,
+    String nombreVulgar
+	) {
+    this.id = id;
+    this.adquisicionId = adquisicionId;
+    this.taxonActual = taxonActual;
+    this.estadoActual = estadoActual;
+    this.recolectadoPor = recolectadoPor;
+    this.fechaDeRecoleccion = fechaDeRecoleccion;
+    this.sitioDeRecoleccion = sitioDeRecoleccion;
+    this.procedencia = procedencia;
+    this.observaciones = observaciones;
+    this.sectorActual = sectorActual;
+    this.accesionId = accesionId;
+    this.nombreOriginal = nombreOriginal;
+    this.nombreActual = nombreActual;
+    this.nombreVulgar = nombreVulgar;
+
+    this.germoplasmasColectados = new ArrayList<>();
+    this.eventos = new ArrayList<>();
+	}
 }
