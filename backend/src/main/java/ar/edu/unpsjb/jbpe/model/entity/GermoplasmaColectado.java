@@ -41,6 +41,6 @@ public class GermoplasmaColectado {
     private TipoDeGermoplasma tipoDeGermoplasma;
 
     // @Column(nullable = false)
-    // private Integer cantidad;
+    private Integer cantidad;
 
 }
