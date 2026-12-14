@@ -11,6 +11,7 @@ import org.springframework.web.bind.annotation.RestController;
 import ar.edu.unpsjb.jbpe.Response;
 import ar.edu.unpsjb.jbpe.business.service.EjemplarService;
 import ar.edu.unpsjb.jbpe.model.dto.ejemplar.EjemplarCreateDTO;
+import ar.edu.unpsjb.jbpe.model.dto.ejemplar.EjemplarDTO;
 import jakarta.validation.Valid;
 
 @RestController
@@ -29,8 +30,16 @@ public class EjemplarPresenter {
     }
 
     @GetMapping("/{adquisicionId}")
-    public ResponseEntity<Object> findByAdquisicionId(@PathVariable("adquisicionId") String anAdquisicionId) {
-        return Response.ok(ejemplarService.findByAdquisicionId(anAdquisicionId));
+    public ResponseEntity<Object> findByAdquisicionId(
+            @PathVariable("adquisicionId") String anAdquisicionId) {
+
+        EjemplarDTO result = ejemplarService.findByAdquisicionId(anAdquisicionId);
+
+        if (result == null) {
+            return Response.notFound("No existe un ejemplar con el ID de adquisición: " + anAdquisicionId);
+        }
+
+        return Response.ok(result);
     }
 
     @PostMapping()

@@ -48,9 +48,15 @@ public  class EjemplarService {
 
     public EjemplarDTO findByAdquisicionId(String anAdquisicionId) {
         EjemplarDTO result = ejemplarRepository.findDTOByAdqisicionId(anAdquisicionId);
+        if (result == null) {
+            return null;
+        }
 
         List<EventoDTO> eventos = eventoRepository.findUltimosEventosByEjemplarId(result.getId());
         result.setEventos(eventos);
+
+        List<GermoplasmaColectadoDTO> germoplasmas = germoplasmaColectadoRepository.findGermoplasmasDTOByAdquisicionId(anAdquisicionId);
+        result.setGermoplasmasColectados(germoplasmas);
         // agregar resto del procedimiento
         return result;
     }
