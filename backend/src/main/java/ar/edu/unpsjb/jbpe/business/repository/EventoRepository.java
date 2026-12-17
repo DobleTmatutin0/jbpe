@@ -9,7 +9,6 @@ import org.springframework.stereotype.Repository;
 
 import ar.edu.unpsjb.jbpe.model.dto.evento.EventoDTO;
 import ar.edu.unpsjb.jbpe.model.entity.Evento;
-import ar.edu.unpsjb.jbpe.model.enumeration.TipoDeEvento;
 
 @Repository
 
@@ -32,8 +31,31 @@ public interface EventoRepository extends JpaRepository<Evento, Long> {
         FROM Evento AS ev
             LEFT JOIN ev.ejemplar AS e
             LEFT JOIN ev.realizadoPor AS p
+        ORDER BY ev.fecha DESC, ev.id DESC
     """)
     List<EventoDTO> findAllDTO();
+
+    @Query("""
+        SELECT new ar.edu.unpsjb.jbpe.model.dto.evento.EventoDTO(
+            ev.id,
+            ev.tipoDeEvento,
+            ev.fecha,
+            new ar.edu.unpsjb.jbpe.model.dto.PersonaDTO(
+                p.id,
+                p.nombre,
+                p.apellido,
+                p.tipoDePersona
+            ),
+            ev.observaciones
+        )
+        FROM Evento AS ev
+            LEFT JOIN ev.realizadoPor AS p
+        WHERE ev.ejemplar.adquisicionId = :adquisicionId
+        ORDER BY ev.fecha DESC, ev.id DESC
+        """)
+    List<EventoDTO> findAllDTOByAdquisicionId(
+        @Param("adquisicionId") String adquisicionId
+    );
 
     @Query("""
         SELECT new ar.edu.unpsjb.jbpe.model.dto.evento.EventoDTO(
@@ -69,5 +91,7 @@ public interface EventoRepository extends JpaRepository<Evento, Long> {
     List<EventoDTO> findUltimosEventosByEjemplarId(
         @Param("ejemplarId") Integer ejemplarId
     );
+
+
 
 }

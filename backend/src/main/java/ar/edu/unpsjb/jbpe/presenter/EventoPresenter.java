@@ -2,6 +2,7 @@ package ar.edu.unpsjb.jbpe.presenter;
 
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -30,6 +31,13 @@ public class EventoPresenter {
     @GetMapping()
     public ResponseEntity<Object> findAll() {
         return Response.ok(eventoService.findAll());
+    }
+
+    @GetMapping("/ejemplar/{adquisicionId}")
+    public ResponseEntity<Object> findAllByEjemplarId(
+        @PathVariable String adquisicionId
+    ) {
+        return Response.ok(eventoService.findAllByEjemplarId(adquisicionId));
     }
 
     @PostMapping("/ingreso")
