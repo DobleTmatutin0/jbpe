@@ -1,19 +1,20 @@
 package ar.edu.unpsjb.jbpe.model.dto.evento;
 
 import java.math.BigDecimal;
+import java.time.LocalDate;
 
+import ar.edu.unpsjb.jbpe.model.dto.PersonaDTO;
 import ar.edu.unpsjb.jbpe.model.enumeration.EstadoDeSaludDelEjemplar;
+import ar.edu.unpsjb.jbpe.model.enumeration.TipoDeEvento;
 import jakarta.validation.constraints.DecimalMin;
 import jakarta.validation.constraints.Digits;
 import jakarta.validation.constraints.NotNull;
 
-import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.Setter;
 
 @Getter
 @Setter
-@AllArgsConstructor
 
 public class EventoCheckeoAnualDTO extends EventoDTO {
     private Integer id;
@@ -47,4 +48,30 @@ public class EventoCheckeoAnualDTO extends EventoDTO {
 
     private boolean fructifico;
 
+    // ########################
+    // Class Methods
+    // ########################
+
+    public EventoCheckeoAnualDTO(
+        Long idBase,
+        TipoDeEvento tipoDeEvento,
+        LocalDate fecha,
+        PersonaDTO realizadoPor,
+        String observaciones,
+        Integer id,
+        BigDecimal alturaEnCm,
+        BigDecimal diametroEnCm,
+        EstadoDeSaludDelEjemplar estadoDeSalud,
+        boolean florecio,
+        boolean fructifico
+    ) {
+        super(idBase, tipoDeEvento, fecha, realizadoPor, observaciones);
+
+        this.id = id;
+        this.alturaEnCm = alturaEnCm;
+        this.diametroEnCm = diametroEnCm;
+        this.estadoDeSalud = estadoDeSalud;
+        this.florecio = florecio;
+        this.fructifico = fructifico;
+    }
 }
