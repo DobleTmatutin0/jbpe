@@ -31,6 +31,8 @@ public interface EjemplarRepository extends JpaRepository<Ejemplar, Integer> {
     """)
     List<EjemplarMinDTO> getAllDTO();
 
+    boolean existsByAdquisicionId(String adquisicionId);
+
     @Query("""
         SELECT new ar.edu.unpsjb.jbpe.model.dto.ejemplar.EjemplarDTO(
             e.id,
