@@ -1,7 +1,6 @@
 package ar.edu.unpsjb.jbpe.model.dto.evento;
 
 import ar.edu.unpsjb.jbpe.model.dto.PersonaDTO;
-import ar.edu.unpsjb.jbpe.model.entity.Evento;
 import ar.edu.unpsjb.jbpe.model.entity.Sector;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotNull;
@@ -15,9 +14,6 @@ import lombok.Setter;
 
 public class EventoTrasplanteDTO extends EventoDTO {
     private Integer id;
-
-    @NotNull(message = "El evento base no puede ser null (NOT NULL)")
-    private Evento evento;
 
     @NotNull(message = "El sector no puede ser nulo (NOT NULL)")
     private Sector sectorInicial;

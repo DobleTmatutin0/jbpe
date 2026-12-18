@@ -2,7 +2,6 @@ package ar.edu.unpsjb.jbpe.model.dto.evento;
 
 import java.math.BigDecimal;
 
-import ar.edu.unpsjb.jbpe.model.entity.Evento;
 import ar.edu.unpsjb.jbpe.model.enumeration.EstadoDeSaludDelEjemplar;
 import jakarta.validation.constraints.DecimalMin;
 import jakarta.validation.constraints.Digits;
@@ -18,9 +17,6 @@ import lombok.Setter;
 
 public class EventoCheckeoAnualDTO extends EventoDTO {
     private Integer id;
-
-    @NotNull(message = "El el evento base es obligatorio (NOT NULL)")
-    private Evento evento;
 
     @Digits(
         integer = 3,
