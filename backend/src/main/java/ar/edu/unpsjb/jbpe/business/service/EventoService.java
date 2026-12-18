@@ -16,6 +16,8 @@ import ar.edu.unpsjb.jbpe.business.repository.NombreEspecieRepository;
 import ar.edu.unpsjb.jbpe.business.repository.PersonaRepository;
 import ar.edu.unpsjb.jbpe.business.repository.SectorRepository;
 import ar.edu.unpsjb.jbpe.exception.EjemplarNotFoundException;
+import ar.edu.unpsjb.jbpe.exception.EventoNotFoundException;
+import ar.edu.unpsjb.jbpe.model.dto.evento.EventoCheckeoAnualDTO;
 import ar.edu.unpsjb.jbpe.model.dto.evento.EventoDTO;
 import ar.edu.unpsjb.jbpe.model.dto.evento.create.EventoCheckeoAnualCreateDTO;
 import ar.edu.unpsjb.jbpe.model.dto.evento.create.EventoCreateDTO;
@@ -185,5 +187,28 @@ public class EventoService {
 
         EventoDesaccesion savedEventoDesaccesion = eventoDesaccesionRepository.save(eventoDesaccesionToSave);
         return savedEventoDesaccesion.getId();
+    }
+
+    public EventoDTO findEventoEspecializadoById(Long idBase) {
+        Evento evento = eventoRepository.findById(idBase)
+            .orElseThrow(() -> new EventoNotFoundException(
+                "No existe un evento con ID: " + idBase
+            ));
+
+        return switch (evento.getTipoDeEvento()) {
+            case CHEQUEO_ANUAL -> findEventoCheckeoAnual(idBase);
+
+            // Después agregaremos los demás tipos.
+            default -> throw new UnsupportedOperationException(
+                "Todavía no está implementada la consulta para: " + evento.getTipoDeEvento()
+            );
+        };
+    }
+
+    private EventoCheckeoAnualDTO findEventoCheckeoAnual(Long idBase) {
+        return eventoCheckeoAnualRepository.findDTOByEventoId(idBase)
+            .orElseThrow(() -> new IllegalStateException(
+                "No se encontraron los datos especializados del checkeo anual para el evento: " + idBase
+            ));
     }
 }

@@ -11,6 +11,7 @@ import org.springframework.web.bind.annotation.RestController;
 import ar.edu.unpsjb.jbpe.Response;
 import ar.edu.unpsjb.jbpe.business.service.EventoService;
 import ar.edu.unpsjb.jbpe.exception.EjemplarNotFoundException;
+import ar.edu.unpsjb.jbpe.exception.EventoNotFoundException;
 import ar.edu.unpsjb.jbpe.model.dto.evento.create.EventoCheckeoAnualCreateDTO;
 import ar.edu.unpsjb.jbpe.model.dto.evento.create.EventoCreateDTO;
 import ar.edu.unpsjb.jbpe.model.dto.evento.create.EventoDesaccesionCreateDTO;
@@ -73,5 +74,14 @@ public class EventoPresenter {
     @PostMapping("/desaccesion")
     public  ResponseEntity<Object> create (@Valid @RequestBody EventoDesaccesionCreateDTO aEventoDesaccesionCreateDTO) {
         return Response.ok(eventoService.saveEventoDesaccesion(aEventoDesaccesionCreateDTO));
+    }
+
+    @GetMapping("/{idBase}")
+    public ResponseEntity<Object> findEventoEspecializadoById(@PathVariable Long idBase) {
+        try {
+            return Response.ok(eventoService.findEventoEspecializadoById(idBase));
+        } catch (EventoNotFoundException e) {
+            return Response.notFound(e.getMessage());
+        }
     }
 }
