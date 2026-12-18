@@ -15,7 +15,7 @@ import ar.edu.unpsjb.jbpe.business.repository.EventoTrasplanteRepository;
 import ar.edu.unpsjb.jbpe.business.repository.NombreEspecieRepository;
 import ar.edu.unpsjb.jbpe.business.repository.PersonaRepository;
 import ar.edu.unpsjb.jbpe.business.repository.SectorRepository;
-import ar.edu.unpsjb.jbpe.model.dto.ejemplar.EjemplarDTO;
+import ar.edu.unpsjb.jbpe.exception.EjemplarNotFoundException;
 import ar.edu.unpsjb.jbpe.model.dto.evento.EventoDTO;
 import ar.edu.unpsjb.jbpe.model.dto.evento.create.EventoCheckeoAnualCreateDTO;
 import ar.edu.unpsjb.jbpe.model.dto.evento.create.EventoCreateDTO;
@@ -23,7 +23,6 @@ import ar.edu.unpsjb.jbpe.model.dto.evento.create.EventoDesaccesionCreateDTO;
 import ar.edu.unpsjb.jbpe.model.dto.evento.create.EventoDeterminarTaxonCreateDTO;
 import ar.edu.unpsjb.jbpe.model.dto.evento.create.EventoIngresoCreateDTO;
 import ar.edu.unpsjb.jbpe.model.dto.evento.create.EventoTrasplanteCreateDTO;
-import ar.edu.unpsjb.jbpe.model.entity.Ejemplar;
 import ar.edu.unpsjb.jbpe.model.entity.Evento;
 import ar.edu.unpsjb.jbpe.model.entity.EventoCheckeoAnual;
 import ar.edu.unpsjb.jbpe.model.entity.EventoDesaccesion;
@@ -74,9 +73,8 @@ public class EventoService {
     }
 
     public List<EventoDTO> findAllByEjemplarId(String adquisicionId) {
-        EjemplarDTO ejemplar = (adquisicionId);
-        if (ejemplar == null) {
-            throw new exe
+        if (!ejemplarRepository.existsByAdquisicionId(adquisicionId)) {
+            throw new EjemplarNotFoundException("No existe un ejemplar con adquisición ID: " + adquisicionId);
         }
         return eventoRepository.findAllDTOByAdquisicionId(adquisicionId);
     }
