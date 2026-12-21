@@ -19,6 +19,8 @@ import ar.edu.unpsjb.jbpe.exception.EjemplarNotFoundException;
 import ar.edu.unpsjb.jbpe.exception.EventoNotFoundException;
 import ar.edu.unpsjb.jbpe.model.dto.evento.EventoCheckeoAnualDTO;
 import ar.edu.unpsjb.jbpe.model.dto.evento.EventoDTO;
+import ar.edu.unpsjb.jbpe.model.dto.evento.EventoIngresoDTO;
+import ar.edu.unpsjb.jbpe.model.dto.evento.EventoTrasplanteDTO;
 import ar.edu.unpsjb.jbpe.model.dto.evento.create.EventoCheckeoAnualCreateDTO;
 import ar.edu.unpsjb.jbpe.model.dto.evento.create.EventoCreateDTO;
 import ar.edu.unpsjb.jbpe.model.dto.evento.create.EventoDesaccesionCreateDTO;
@@ -197,6 +199,8 @@ public class EventoService {
 
         return switch (evento.getTipoDeEvento()) {
             case CHEQUEO_ANUAL -> findEventoCheckeoAnual(idBase);
+            case INGRESO -> findEventoIngreso(idBase);
+            case TRASPLANTE -> findEventoTrasplante(idBase);
 
             // Después agregaremos los demás tipos.
             default -> throw new UnsupportedOperationException(
@@ -211,4 +215,19 @@ public class EventoService {
                 "No se encontraron los datos especializados del checkeo anual para el evento: " + idBase
             ));
     }
+
+    private EventoIngresoDTO findEventoIngreso(Long idBase) {
+        return eventoIngresoRepository.findDTOByEventoId(idBase)
+            .orElseThrow(() -> new IllegalStateException(
+                "No se encontraron los datos especializados del ingreso para el evento: " + idBase
+            ));
+    }
+
+    private EventoTrasplanteDTO findEventoTrasplante(Long idBase) {
+        return eventoTrasplanteRepository.findDTOByEventoId(idBase)
+            .orElseThrow(() -> new IllegalStateException(
+                "No se encontraron los datos especializados del trasplante para el evento: " + idBase
+            ));
+    }
+
 }

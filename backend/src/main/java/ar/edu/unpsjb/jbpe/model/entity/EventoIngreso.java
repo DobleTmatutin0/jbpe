@@ -2,6 +2,7 @@ package ar.edu.unpsjb.jbpe.model.entity;
 
 import java.time.LocalDate;
 
+import ar.edu.unpsjb.jbpe.model.enumeration.TipoPersona;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;

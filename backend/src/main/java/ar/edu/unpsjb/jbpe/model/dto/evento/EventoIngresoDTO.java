@@ -4,6 +4,7 @@ import java.time.LocalDate;
 
 import ar.edu.unpsjb.jbpe.model.dto.PersonaDTO;
 import ar.edu.unpsjb.jbpe.model.enumeration.TipoDeEvento;
+import ar.edu.unpsjb.jbpe.model.enumeration.TipoPersona;
 import jakarta.validation.Valid;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -33,12 +34,23 @@ public class EventoIngresoDTO extends EventoDTO {
         String observaciones,
         Integer id,
         LocalDate fechaDeDonacion,
-        PersonaDTO donadoPor
+        Integer donadoPorId,
+        String donadoPorNombre,
+        String donadoPorApellido,
+        TipoPersona donadoPorTipo
     ) {
         super(idBase, tipoDeEvento, fecha, realizadoPor, observaciones);
 
         this.id = id;
         this.fechaDeDonacion = fechaDeDonacion;
-        this.donadoPor = donadoPor;
+
+        if (donadoPorId != null) {
+            this.donadoPor = new PersonaDTO(
+                donadoPorId,
+                donadoPorNombre,
+                donadoPorApellido,
+                donadoPorTipo
+            );
+        }
     }
 }
