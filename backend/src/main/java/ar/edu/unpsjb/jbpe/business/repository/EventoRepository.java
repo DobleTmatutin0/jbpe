@@ -1,6 +1,7 @@
 package ar.edu.unpsjb.jbpe.business.repository;
 
 import java.util.List;
+import java.util.Optional;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
@@ -92,6 +93,20 @@ public interface EventoRepository extends JpaRepository<Evento, Long> {
         @Param("ejemplarId") Integer ejemplarId
     );
 
-
+    @Query("""
+        SELECT new ar.edu.unpsjb.jbpe.model.dto.evento.EventoDTO(
+            ev.id,
+            ev.tipoDeEvento,
+            ev.fecha,
+            new ar.edu.unpsjb.jbpe.model.dto.PersonaDTO(
+                p.id, p.nombre, p.apellido, p.tipoDePersona
+            ),
+            ev.observaciones
+        )
+        FROM Evento AS ev
+            JOIN ev.realizadoPor AS p
+        WHERE ev.id = :eventoId
+        """)
+    Optional<EventoDTO> findDTOById(@Param("eventoId") Long eventoId);
 
 }

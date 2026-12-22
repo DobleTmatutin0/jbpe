@@ -19,6 +19,8 @@ import ar.edu.unpsjb.jbpe.exception.EjemplarNotFoundException;
 import ar.edu.unpsjb.jbpe.exception.EventoNotFoundException;
 import ar.edu.unpsjb.jbpe.model.dto.evento.EventoCheckeoAnualDTO;
 import ar.edu.unpsjb.jbpe.model.dto.evento.EventoDTO;
+import ar.edu.unpsjb.jbpe.model.dto.evento.EventoDesaccesionDTO;
+import ar.edu.unpsjb.jbpe.model.dto.evento.EventoDeterminarTaxonDTO;
 import ar.edu.unpsjb.jbpe.model.dto.evento.EventoIngresoDTO;
 import ar.edu.unpsjb.jbpe.model.dto.evento.EventoTrasplanteDTO;
 import ar.edu.unpsjb.jbpe.model.dto.evento.create.EventoCheckeoAnualCreateDTO;
@@ -201,7 +203,12 @@ public class EventoService {
             case CHEQUEO_ANUAL -> findEventoCheckeoAnual(idBase);
             case INGRESO -> findEventoIngreso(idBase);
             case TRASPLANTE -> findEventoTrasplante(idBase);
-
+            case REDETERMINACION_TAXONOMICA -> findEventoDeterminarTaxon(idBase);
+            case DESACCESION -> findEventoDesaccesion(idBase);
+            case ACCESION -> eventoRepository.findDTOById(idBase)
+                .orElseThrow(() -> new IllegalStateException(
+                    "No se encontraron los datos del evento de accesión: " + idBase
+                ));
             // Después agregaremos los demás tipos.
             default -> throw new UnsupportedOperationException(
                 "Todavía no está implementada la consulta para: " + evento.getTipoDeEvento()
@@ -230,4 +237,17 @@ public class EventoService {
             ));
     }
 
+    private EventoDeterminarTaxonDTO findEventoDeterminarTaxon(Long idBase) {
+        return eventoDeterminarTaxonRepository.findDTOByEventoId(idBase)
+            .orElseThrow(() -> new IllegalStateException(
+                "No se encontraron los datos especializados de la redeterminación taxonómica para el evento: " + idBase
+            ));
+    }
+
+    private EventoDesaccesionDTO findEventoDesaccesion(Long idBase) {
+        return eventoDesaccesionRepository.findDTOByEventoId(idBase)
+            .orElseThrow(() -> new IllegalStateException(
+                "No se encontraron los datos especializados de la desaccesión para el evento: " + idBase
+            ));
+    }
 }
